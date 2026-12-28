@@ -36,9 +36,9 @@
     "lodash": "^4.17.21",
     "michelangelo": "^0.8.0",
     "mini-css-extract-plugin": "^0.5.0",
-    "node-sass": "^4.14.1",
     "postcss-font-magician": "^2.3.1",
     "postcss-loader": "^3.0.0",
+    "sass": "^1.109.0",
     "sass-loader": "^7.3.1",
     "style-loader": "^0.23.1",
     "svg-sprite-loader": "^4.3.0",
@@ -48,8 +48,8 @@
     "webpack-cli": "^3.3.12"
   },
   "scripts": {
-    "watch": "webpack --progress --watch --display-error-details --display-reasons --mode development",
-    "build": "cross-env NODE_ENV=production webpack --progress --mode production"
+    "watch": "cross-env NODE_OPTIONS=--openssl-legacy-provider webpack --progress --watch --display-error-details --display-reasons --mode development",
+    "build": "cross-env NODE_ENV=production NODE_OPTIONS=--openssl-legacy-provider webpack --progress --mode production"
   },
   "browserslist": [
     "> 1%",
