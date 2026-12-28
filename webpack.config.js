@@ -1,4 +1,3 @@
-const path = require( 'path' );
 const webpack = require( 'webpack' );
 const BrowserSyncPlugin = require( 'browser-sync-webpack-plugin' );
 const CleanWebpackPlugin = require( 'clean-webpack-plugin' );
@@ -9,17 +8,13 @@ const TerserPlugin = require( 'terser-webpack-plugin' );
 // Check for production mode.
 const isProduction = process.env.NODE_ENV === 'production';
 
-// Project root folder.
-const wpProjectPath = `${ path.resolve( __dirname, '..', '..', '..', '..' ) }`;
-
 // Local development server URL.
-const wpProjectUrl = 'https://vapaaehtoistoiminta.nuhe.test';
+const wpProjectUrl = process.env.WP_PROJECT_URL || 'https://vet.nuorten.lndo.site';
 
 // Theme paths.
-const helMultisite = path.basename( __dirname );
-const themePath = `/web/app/themes/${ helMultisite }`;
-const themePublicPath = `/app/themes/${ helMultisite }/assets/dist/`;
-const themeFullPath = `${ wpProjectPath }${ themePath }`;
+// Asset URLs are resolved relative to the built files, so they work wherever the theme is installed.
+const themePublicPath = '';
+const themeFullPath = __dirname;
 const themeEntry = `${ themeFullPath }/assets/scripts/main.js`;
 const themeOutput = `${ themeFullPath }/assets/dist`;
 
@@ -33,7 +28,7 @@ const allModules = {
             use: {
                 loader: 'eslint-loader',
                 options: {
-                    configFile: `${ wpProjectPath }/.eslintrc.json`,
+                    configFile: `${ themeFullPath }/.eslintrc.json`,
                     fix: false,
                     failOnWarning: false,
                     failonError: true,
